@@ -231,3 +231,4 @@ CREATE INDEX idx_sol_order ON sales_order_lines(order_id);
 -- database update on 2024-05-10
 -- database update on 2024-09-16
 -- database update on 2022-10-06
+-- database update on 2022-10-15
