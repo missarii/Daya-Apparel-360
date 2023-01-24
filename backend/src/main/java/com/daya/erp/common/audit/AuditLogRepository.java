@@ -9,3 +9,4 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
 // common update on 2023-08-18
 // common update on 2023-09-13
 // common update on 2023-11-24
+// common update on 2023-01-24
