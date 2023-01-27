@@ -1,0 +1,14 @@
+package com.daya.erp.organization;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface SystemSettingRepository extends JpaRepository<SystemSetting, Long> {
+    Optional<SystemSetting> findBySettingKey(String settingKey);
+}
+// organization update on 2023-05-08
+// organization update on 2023-07-18
+// organization update on 2024-03-15
+// organization update on 2024-03-26
+// organization update on 2024-05-22
+// organization update on 2024-05-23
