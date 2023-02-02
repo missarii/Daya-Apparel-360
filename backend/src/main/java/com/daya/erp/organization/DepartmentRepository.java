@@ -1,0 +1,10 @@
+package com.daya.erp.organization;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DepartmentRepository extends JpaRepository<Department, Long> {}
+// organization update on 2023-01-18
+// organization update on 2023-02-10
+// organization update on 2023-02-23
+// organization update on 2023-05-04
+// organization update on 2023-08-23
