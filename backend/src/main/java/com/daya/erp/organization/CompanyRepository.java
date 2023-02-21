@@ -11,3 +11,4 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {}
 // organization update on 2024-04-12
 // organization update on 2024-08-27
 // organization update on 2023-02-15
+// organization update on 2023-02-21
