@@ -1,0 +1,12 @@
+package com.daya.erp.common.audit;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface StatusHistoryRepository extends JpaRepository<StatusHistory, Long> {
+    List<StatusHistory> findByEntityNameAndEntityIdOrderByChangedAtDesc(String entityName, Long entityId);
+    List<StatusHistory> findTop100ByOrderByChangedAtDesc();
+}
+// common update on 2023-11-15
+// common update on 2024-01-02
+// common update on 2024-06-05
