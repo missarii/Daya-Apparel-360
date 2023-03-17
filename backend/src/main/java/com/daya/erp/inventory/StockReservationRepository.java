@@ -1,0 +1,10 @@
+package com.daya.erp.inventory;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface StockReservationRepository extends JpaRepository<StockReservation, Long> {
+    List<StockReservation> findBySalesOrderIdAndStatus(Long salesOrderId, String status);
+}
+// inventory update on 2023-09-21
+// inventory update on 2023-11-23
