@@ -1,0 +1,7 @@
+package com.daya.erp.purchasing;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface SupplierRepository extends JpaRepository<Supplier, Long> {}
+// purchasing update on 2024-04-18
+// purchasing update on 2024-06-21
