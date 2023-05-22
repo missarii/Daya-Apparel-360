@@ -1,0 +1,7 @@
+package com.daya.erp.inventory;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface WarehouseRepository extends JpaRepository<Warehouse, Long> {}
+// inventory update on 2023-06-01
+// inventory update on 2023-07-18
