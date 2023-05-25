@@ -1,0 +1,9 @@
+package com.daya.erp.inventory;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface InventoryBalanceRepository extends JpaRepository<InventoryBalance, Long> {
+    Optional<InventoryBalance> findByWarehouseIdAndItemId(Long warehouseId, Long itemId);
+}
+// inventory update on 2024-04-11
