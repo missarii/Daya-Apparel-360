@@ -13,3 +13,4 @@ public interface QuotationRepository extends JpaRepository<Quotation, Long> {}
 // sales update on 2024-05-19
 // sales update on 2024-05-20
 // sales update on 2023-05-16
+// sales update on 2023-06-16
