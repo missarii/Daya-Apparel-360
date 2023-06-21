@@ -7,3 +7,4 @@ public interface ItemRepository extends JpaRepository<Item, Long> {}
 // inventory update on 2024-07-01
 // inventory update on 2024-07-22
 // inventory update on 2024-08-15
+// inventory update on 2023-06-21
