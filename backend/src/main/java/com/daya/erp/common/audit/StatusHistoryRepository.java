@@ -11,3 +11,4 @@ public interface StatusHistoryRepository extends JpaRepository<StatusHistory, Lo
 // common update on 2024-01-02
 // common update on 2024-06-05
 // common update on 2023-06-01
+// common update on 2023-07-03
