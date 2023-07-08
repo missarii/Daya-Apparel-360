@@ -5,3 +5,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface SupplierRepository extends JpaRepository<Supplier, Long> {}
 // purchasing update on 2024-04-18
 // purchasing update on 2024-06-21
+// purchasing update on 2023-07-08
