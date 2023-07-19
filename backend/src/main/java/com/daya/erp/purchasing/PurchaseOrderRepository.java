@@ -9,3 +9,4 @@ public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Lo
 // purchasing update on 2023-11-07
 // purchasing update on 2024-05-13
 // purchasing update on 2024-08-08
+// purchasing update on 2023-07-19
