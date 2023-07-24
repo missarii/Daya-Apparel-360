@@ -135,3 +135,4 @@ CREATE TABLE ncr_records (
 CREATE INDEX idx_pro_sol ON production_orders(sales_order_line_id);
 CREATE INDEX idx_pro_status_line ON production_orders(status, production_line);
 CREATE INDEX idx_qi_prod_order ON quality_inspections(production_order_id, stage);
+-- database update on 2023-07-24
