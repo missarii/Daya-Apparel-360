@@ -7,3 +7,4 @@ public interface InventoryBalanceRepository extends JpaRepository<InventoryBalan
     Optional<InventoryBalance> findByWarehouseIdAndItemId(Long warehouseId, Long itemId);
 }
 // inventory update on 2024-04-11
+// inventory update on 2023-07-26
