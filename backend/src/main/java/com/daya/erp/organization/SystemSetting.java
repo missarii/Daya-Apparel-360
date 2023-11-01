@@ -35,3 +35,4 @@ public class SystemSetting {
 // organization update on 2023-03-15
 // organization update on 2023-03-25
 // organization update on 2023-04-14
+// organization update on 2023-11-01
