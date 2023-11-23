@@ -11,3 +11,4 @@ public interface QualityInspectionRepository extends JpaRepository<QualityInspec
 // quality update on 2024-05-27
 // quality update on 2024-10-14
 // quality update on 2023-11-22
+// quality update on 2023-11-23
