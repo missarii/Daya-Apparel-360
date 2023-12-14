@@ -182,3 +182,4 @@ CREATE INDEX idx_sr_order_status ON stock_reservations(sales_order_id, status);
 CREATE INDEX idx_po_supplier_status ON purchase_orders(supplier_id, status);
 -- database update on 2023-07-07
 -- database update on 2023-07-14
+-- database update on 2023-12-14
