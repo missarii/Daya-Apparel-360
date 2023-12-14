@@ -10,3 +10,4 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {}
 // organization update on 2023-08-23
 // organization update on 2023-03-06
 // organization update on 2023-10-03
+// organization update on 2023-12-14
