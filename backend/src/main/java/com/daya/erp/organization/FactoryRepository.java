@@ -11,3 +11,4 @@ public interface FactoryRepository extends JpaRepository<Factory, Long> {}
 // organization update on 2024-07-21
 // organization update on 2024-08-06
 // organization update on 2023-03-24
+// organization update on 2023-12-19
