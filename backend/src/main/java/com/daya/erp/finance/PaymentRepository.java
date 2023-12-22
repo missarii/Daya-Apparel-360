@@ -7,3 +7,4 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     List<Payment> findAllByOrderByIdDesc();
 }
 // finance update on 2024-05-31
+// finance update on 2023-12-22
