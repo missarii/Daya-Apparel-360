@@ -9,3 +9,4 @@ public interface StockReservationRepository extends JpaRepository<StockReservati
 // inventory update on 2023-09-21
 // inventory update on 2023-11-23
 // inventory update on 2023-12-28
+// inventory update on 2024-01-04
