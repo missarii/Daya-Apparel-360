@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: daya-apparel-360
+  datasource:
+    url: jdbc:h2:file:./data/daya_erp;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: daya_erp
+    password: daya_local_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+daya:
+  security:
+    jwt-secret: ${JWT_SECRET:DayaApparel360EnterpriseJwtSigningSecretKey2024ForLocalAndStagingDevOnly!}
+    jwt-expiration-ms: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+# backend update on 2024-03-11
+# backend update on 2024-04-18
+# backend update on 2024-07-12
+# backend update on 2024-08-27
