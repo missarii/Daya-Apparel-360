@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@//${ORACLE_HOST:localhost}:${ORACLE_PORT:1521}/${ORACLE_PDB:FREEPDB1}
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: ${DB_USERNAME:daya_erp}
+    password: ${DB_PASSWORD:DayaErpPass123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.Oracle12cDialect
+# backend update on 2024-01-15
+# backend update on 2024-02-20
+# backend update on 2024-04-12
+# backend update on 2024-09-20
