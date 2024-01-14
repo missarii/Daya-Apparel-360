@@ -10,3 +10,4 @@ public interface BomHeaderRepository extends JpaRepository<BomHeader, Long> {
 // manufacturing update on 2024-01-17
 // manufacturing update on 2024-03-04
 // manufacturing update on 2024-04-22
+// manufacturing update on 2024-01-14
