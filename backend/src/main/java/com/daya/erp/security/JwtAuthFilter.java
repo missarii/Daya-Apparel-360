@@ -51,3 +51,4 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         chain.doFilter(request, response);
     }
 }
+// security update on 2024-01-31
