@@ -183,3 +183,4 @@ CREATE INDEX idx_po_supplier_status ON purchase_orders(supplier_id, status);
 -- database update on 2023-07-07
 -- database update on 2023-07-14
 -- database update on 2023-12-14
+-- database update on 2024-02-01
