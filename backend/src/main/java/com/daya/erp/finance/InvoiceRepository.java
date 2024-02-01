@@ -10,3 +10,4 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 // finance update on 2024-08-22
 // finance update on 2024-08-26
 // finance update on 2024-10-21
+// finance update on 2024-02-01
