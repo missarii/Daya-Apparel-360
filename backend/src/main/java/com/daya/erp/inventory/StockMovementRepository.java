@@ -10,3 +10,4 @@ public interface StockMovementRepository extends JpaRepository<StockMovement, Lo
 // inventory update on 2023-08-18
 // inventory update on 2024-05-09
 // inventory update on 2024-06-27
+// inventory update on 2024-03-01
