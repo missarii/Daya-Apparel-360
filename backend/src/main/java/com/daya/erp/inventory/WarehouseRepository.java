@@ -8,3 +8,4 @@ public interface WarehouseRepository extends JpaRepository<Warehouse, Long> {}
 // inventory update on 2023-08-23
 // inventory update on 2023-09-15
 // inventory update on 2023-11-09
+// inventory update on 2024-03-04
