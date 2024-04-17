@@ -12,3 +12,4 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {}
 // crm update on 2023-03-21
 // crm update on 2023-03-22
 // crm update on 2023-06-21
+// crm update on 2024-04-17
