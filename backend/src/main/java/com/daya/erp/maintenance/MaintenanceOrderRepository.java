@@ -10,3 +10,4 @@ public interface MaintenanceOrderRepository extends JpaRepository<MaintenanceOrd
 // maintenance update on 2023-11-24
 // maintenance update on 2024-10-01
 // maintenance update on 2024-04-25
+// maintenance update on 2024-06-04
