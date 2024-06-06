@@ -85,3 +85,4 @@ This benchmark scenario drives the design, seed data, and UAT acceptance of the 
 - docs update on 2023-08-04
 - docs update on 2023-12-08
 - docs update on 2024-03-08
+- docs update on 2024-06-06
