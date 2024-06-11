@@ -52,3 +52,4 @@ This directory contains the Oracle Database DDL, analytical views, PL/SQL domain
    - Generate MRP requisitions (creates 3,000m fabric shortage requisition): `EXEC pkg_purchasing.generate_mrp_requisitions(1, 1);`
    - Query shortage view: `SELECT * FROM v_material_shortages WHERE order_id = 1;`
 - database update on 2024-06-26
+- database update on 2024-06-11
