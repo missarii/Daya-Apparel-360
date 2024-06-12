@@ -109,3 +109,4 @@ CREATE OR REPLACE PACKAGE BODY pkg_sales_order AS
 END pkg_sales_order;
 /
 -- database update on 2024-09-03
+-- database update on 2024-06-12
