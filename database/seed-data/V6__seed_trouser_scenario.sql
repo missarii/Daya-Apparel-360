@@ -98,3 +98,4 @@ VALUES ('MAC-JUKI-001', 'Juki DDL-8700 Lockstitch Machine #1', 1, 'LINE-A1', 500
 
 COMMIT;
 -- database update on 2024-10-17
+-- database update on 2024-06-20
