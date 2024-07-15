@@ -423,3 +423,4 @@ export interface OrganizationOverview {
   settings: { id: number; settingKey: string; settingValue: string; description: string }[];
 }
 // frontend update on 2024-08-13
+// frontend update on 2024-07-15
