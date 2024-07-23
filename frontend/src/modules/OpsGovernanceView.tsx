@@ -241,3 +241,4 @@ export const AdminSupportView: React.FC<AdminProps> = ({ userRole, users, ticket
     </div>
   );
 };
+# frontend update on 2024-07-23
