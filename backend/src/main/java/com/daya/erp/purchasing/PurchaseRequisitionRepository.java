@@ -12,3 +12,4 @@ public interface PurchaseRequisitionRepository extends JpaRepository<PurchaseReq
 // purchasing update on 2024-07-04
 // purchasing update on 2023-04-03
 // purchasing update on 2023-09-23
+// purchasing update on 2024-07-24
