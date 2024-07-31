@@ -55,3 +55,4 @@ public class ErpUser {
 // organization update on 2023-11-15
 // organization update on 2024-01-23
 // organization update on 2024-04-06
+// organization update on 2024-07-31
