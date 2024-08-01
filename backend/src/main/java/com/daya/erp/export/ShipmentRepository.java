@@ -11,3 +11,4 @@ public interface ShipmentRepository extends JpaRepository<Shipment, Long> {
 // export update on 2024-02-29
 // export update on 2024-05-30
 // export update on 2024-07-17
+// export update on 2024-08-01
