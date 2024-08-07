@@ -9,3 +9,4 @@ public interface SupplierRepository extends JpaRepository<Supplier, Long> {}
 // purchasing update on 2023-11-17
 // purchasing update on 2024-02-24
 // purchasing update on 2024-04-02
+// purchasing update on 2024-08-07
