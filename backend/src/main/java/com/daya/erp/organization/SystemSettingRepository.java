@@ -22,3 +22,4 @@ public interface SystemSettingRepository extends JpaRepository<SystemSetting, Lo
 // organization update on 2024-02-26
 // organization update on 2024-06-11
 // organization update on 2024-06-18
+// organization update on 2024-08-13
