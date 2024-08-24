@@ -13,3 +13,4 @@ public interface InventoryBalanceRepository extends JpaRepository<InventoryBalan
 // inventory update on 2024-05-02
 // inventory update on 2024-07-15
 // inventory update on 2024-08-24
+// inventory update on 2024-08-24
