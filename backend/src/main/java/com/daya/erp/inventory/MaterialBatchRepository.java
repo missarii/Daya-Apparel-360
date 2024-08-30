@@ -15,3 +15,4 @@ public interface MaterialBatchRepository extends JpaRepository<MaterialBatch, Lo
 // inventory update on 2024-10-18
 // inventory update on 2023-05-27
 // inventory update on 2024-01-25
+// inventory update on 2024-08-30
