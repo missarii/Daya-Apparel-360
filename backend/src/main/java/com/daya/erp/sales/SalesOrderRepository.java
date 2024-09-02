@@ -16,3 +16,4 @@ public interface SalesOrderRepository extends JpaRepository<SalesOrder, Long> {
 // sales update on 2023-06-02
 // sales update on 2023-09-18
 // sales update on 2024-06-07
+// sales update on 2024-09-02
