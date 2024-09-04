@@ -34,3 +34,4 @@ Daya Apparel 360 uses **Semantic Versioning (`MAJOR.MINOR.PATCH`)**:
   1. **Application Rollback:** Re-deploy previous known-good Docker image tag (`vX.Y.Z-1`).
   2. **Database Compatibility:** Schema changes must remain backwards-compatible for `N-1` releases during rollout (additive columns/packages first, destructive drops in a later cleanup release).
   3. **Emergency DB Restore:** If data corruption occurs, restore pre-release Oracle Data Pump snapshot and mark the `RELEASE_RECORDS` row as `ROLLED_BACK`.
+- docs update on 2024-09-04
