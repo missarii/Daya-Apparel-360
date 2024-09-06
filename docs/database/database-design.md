@@ -113,3 +113,4 @@ erDiagram
 - **Analytical Views (`V5__reporting_views.sql`):** Pre-join operational tables using Oracle window functions (`SUM(...) OVER`, `ROUND(...)`) so Spring Boot `JdbcTemplate` and Metabase read efficiently.
 - docs update on 2024-04-15
 - docs update on 2024-10-17
+- docs update on 2024-09-06
