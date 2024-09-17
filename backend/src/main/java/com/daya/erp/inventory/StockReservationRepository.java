@@ -12,3 +12,4 @@ public interface StockReservationRepository extends JpaRepository<StockReservati
 // inventory update on 2024-01-04
 // inventory update on 2024-01-19
 // inventory update on 2024-04-08
+// inventory update on 2024-09-17
