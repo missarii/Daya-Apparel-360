@@ -1,0 +1,736 @@
+openapi: 3.1.0
+info:
+  title: Daya Apparel 360 ERP API
+  version: 1.0.0
+  description: >
+    REST API contract for Daya Apparel 360 — Enterprise Apparel Manufacturing
+    & Export Management System (Modular Monolith over Oracle Database).
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Docker Compose Backend
+  - url: https://erp.dayaapparel.local/api/v1
+    description: Staging / Production via Nginx
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+  - name: Customers
+  - name: SalesOrders
+  - name: Purchasing
+  - name: Inventory
+  - name: Manufacturing
+  - name: Quality
+  - name: Finance
+  - name: Export
+  - name: Reporting
+  - name: Maintenance
+  - name: Support
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate user and return JWT access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: sales.mgr }
+                password: { type: string, format: password }
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseAuth"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+
+  /customers:
+    get:
+      tags: [Customers]
+      summary: List customers
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [ACTIVE, INACTIVE] }
+        - name: page
+          in: query
+          schema: { type: integer, default: 0 }
+        - name: size
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        "200":
+          description: Customer list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+    post:
+      tags: [Customers]
+      summary: Create customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCustomerRequest"
+      responses:
+        "201":
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /customers/{id}:
+    get:
+      tags: [Customers]
+      summary: Get customer by ID
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+
+  /sales-orders:
+    get:
+      tags: [SalesOrders]
+      summary: Search sales orders
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [DRAFT, CONFIRMED, IN_PRODUCTION, COMPLETED, CANCELLED]
+        - name: customerId
+          in: query
+          schema: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: Sales orders page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+    post:
+      tags: [SalesOrders]
+      summary: Create sales order in DRAFT status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSalesOrderRequest"
+      responses:
+        "201":
+          description: Sales order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseSalesOrder"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+
+  /sales-orders/{id}/confirm:
+    post:
+      tags: [SalesOrders]
+      summary: Confirm sales order (invokes PKG_SALES_ORDER.CONFIRM_ORDER and triggers MRP)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Order confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseSalesOrder"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+
+  /sales-orders/{id}/cancel:
+    post:
+      tags: [SalesOrders]
+      summary: Cancel sales order and retain audit history
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 5 }
+      responses:
+        "200":
+          description: Order cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseSalesOrder"
+
+  /purchase-orders:
+    post:
+      tags: [Purchasing]
+      summary: Create purchase order for raw materials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePurchaseOrderRequest"
+      responses:
+        "201":
+          description: Purchase order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /purchase-orders/{id}/approve:
+    post:
+      tags: [Purchasing]
+      summary: Approve purchase order
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Purchase order approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /goods-receipts:
+    post:
+      tags: [Inventory]
+      summary: Record goods receipt from PO and update stock ledger
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoodsReceiptRequest"
+      responses:
+        "201":
+          description: Goods receipt posted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /inventory/balances:
+    get:
+      tags: [Inventory]
+      summary: View stock balances (On-Hand, Reserved, Available)
+      parameters:
+        - name: warehouseId
+          in: query
+          schema: { type: integer, format: int64 }
+        - name: itemId
+          in: query
+          schema: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: Inventory balances
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /inventory/issues:
+    post:
+      tags: [Inventory]
+      summary: Issue reserved materials to a production order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productionOrderId, warehouseId, itemId, quantity]
+              properties:
+                productionOrderId: { type: integer, format: int64 }
+                warehouseId: { type: integer, format: int64 }
+                itemId: { type: integer, format: int64 }
+                batchId: { type: integer, format: int64 }
+                quantity: { type: number, format: double, exclusiveMinimum: 0 }
+      responses:
+        "201":
+          description: Material issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /production-orders:
+    post:
+      tags: [Manufacturing]
+      summary: Create planned production order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductionOrderRequest"
+      responses:
+        "201":
+          description: Production order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /production-orders/{id}/release:
+    post:
+      tags: [Manufacturing]
+      summary: Release production order after validating material availability
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+        - name: overrideMaterialCheck
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        "200":
+          description: Production order released
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+
+  /production-orders/{id}/operations/{opId}/progress:
+    post:
+      tags: [Manufacturing]
+      summary: Record operation WIP completion (Cutting, Sewing, Finishing, Packing)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+        - name: opId
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [completedQty]
+              properties:
+                completedQty: { type: number, minimum: 0 }
+                rejectedQty: { type: number, minimum: 0, default: 0 }
+                laborHours: { type: number, minimum: 0 }
+      responses:
+        "200":
+          description: Operation progress recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /quality-inspections:
+    post:
+      tags: [Quality]
+      summary: Record quality inspection result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInspectionRequest"
+      responses:
+        "201":
+          description: Inspection recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /ncr:
+    post:
+      tags: [Quality]
+      summary: Create Non-Conformance Report (NCR)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNcrRequest"
+      responses:
+        "201":
+          description: NCR created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /invoices:
+    post:
+      tags: [Finance]
+      summary: Create customer AR or supplier AP invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvoiceRequest"
+      responses:
+        "201":
+          description: Invoice created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /costing/sales-orders/{id}:
+    get:
+      tags: [Finance]
+      summary: Get planned vs actual garment costing and order profitability
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Order profitability summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /shipments:
+    post:
+      tags: [Export]
+      summary: Create export shipment and packing list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShipmentRequest"
+      responses:
+        "201":
+          description: Shipment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /shipments/{id}/dispatch:
+    post:
+      tags: [Export]
+      summary: Dispatch shipment and update sales order delivery performance
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Shipment dispatched
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /reports/executive-dashboard:
+    get:
+      tags: [Reporting]
+      summary: Executive KPI summary from live Oracle views
+      responses:
+        "200":
+          description: KPI metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /reports/production:
+    get:
+      tags: [Reporting]
+      summary: Production efficiency and defect report
+      responses:
+        "200":
+          description: Production report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /maintenance-orders:
+    post:
+      tags: [Maintenance]
+      summary: Create preventive or breakdown maintenance order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [assetId, maintenanceType, description]
+              properties:
+                assetId: { type: integer, format: int64 }
+                maintenanceType: { type: string, enum: [PREVENTIVE, BREAKDOWN] }
+                description: { type: string }
+      responses:
+        "201":
+          description: Maintenance order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+  /support-tickets:
+    post:
+      tags: [Support]
+      summary: Submit ERP user support ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, priority, moduleName, description]
+              properties:
+                title: { type: string }
+                priority: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL] }
+                moduleName: { type: string }
+                description: { type: string }
+      responses:
+        "201":
+          description: Support ticket created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseGeneric"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+
+  responses:
+    UnauthorizedError:
+      description: Authentication required or token invalid
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    NotFoundError:
+      description: Resource not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    ConflictError:
+      description: Business state or rule conflict
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+
+  schemas:
+    ApiResponseGeneric:
+      type: object
+      required: [success, message]
+      properties:
+        success: { type: boolean, example: true }
+        message: { type: string }
+        data: { type: object, additionalProperties: true }
+
+    ErrorResponse:
+      type: object
+      required: [success, message, errorCode]
+      properties:
+        success: { type: boolean, example: false }
+        message: { type: string, example: Customer is inactive }
+        errorCode: { type: string, example: CUSTOMER_INACTIVE }
+
+    ApiResponseAuth:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        data:
+          type: object
+          properties:
+            accessToken: { type: string }
+            tokenType: { type: string, example: Bearer }
+            expiresInSeconds: { type: integer, example: 900 }
+            roles:
+              type: array
+              items: { type: string }
+
+    CreateCustomerRequest:
+      type: object
+      required: [customerCode, customerName, country, currencyCode]
+      properties:
+        customerCode: { type: string, example: CUST-UK-001 }
+        customerName: { type: string, example: Northbridge Apparel Ltd }
+        country: { type: string, example: United Kingdom }
+        currencyCode: { type: string, example: USD }
+        paymentTerms: { type: string, example: LC 60 Days }
+
+    CreateSalesOrderRequest:
+      type: object
+      required: [customerId, factoryId, requiredDeliveryDate, lines]
+      properties:
+        customerId: { type: integer, format: int64 }
+        factoryId: { type: integer, format: int64 }
+        requiredDeliveryDate: { type: string, format: date }
+        currencyCode: { type: string, default: USD }
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [productStyleId, quantity, unitPrice]
+            properties:
+              productStyleId: { type: integer, format: int64 }
+              quantity: { type: number, exclusiveMinimum: 0 }
+              unitPrice: { type: number, minimum: 0 }
+
+    ApiResponseSalesOrder:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        data:
+          type: object
+          properties:
+            orderId: { type: integer, format: int64 }
+            orderNumber: { type: string, example: SO-2024-0001 }
+            status:
+              type: string
+              enum: [DRAFT, CONFIRMED, IN_PRODUCTION, COMPLETED, CANCELLED]
+            totalAmount: { type: number, example: 70000.00 }
+
+    CreatePurchaseOrderRequest:
+      type: object
+      required: [supplierId, factoryId, expectedDeliveryDate, lines]
+      properties:
+        supplierId: { type: integer, format: int64 }
+        factoryId: { type: integer, format: int64 }
+        expectedDeliveryDate: { type: string, format: date }
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [itemId, quantity, unitCost]
+            properties:
+              itemId: { type: integer, format: int64 }
+              quantity: { type: number, exclusiveMinimum: 0 }
+              unitCost: { type: number, minimum: 0 }
+
+    GoodsReceiptRequest:
+      type: object
+      required: [purchaseOrderId, warehouseId, items]
+      properties:
+        purchaseOrderId: { type: integer, format: int64 }
+        warehouseId: { type: integer, format: int64 }
+        supplierDeliveryNote: { type: string }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [poLineId, itemId, receivedQty, batchNumber]
+            properties:
+              poLineId: { type: integer, format: int64 }
+              itemId: { type: integer, format: int64 }
+              receivedQty: { type: number, exclusiveMinimum: 0 }
+              batchNumber: { type: string }
+              barcode: { type: string }
+
+    CreateProductionOrderRequest:
+      type: object
+      required: [salesOrderLineId, productStyleId, factoryId, productionLine, plannedQty, plannedStartDate, plannedEndDate]
+      properties:
+        salesOrderLineId: { type: integer, format: int64 }
+        productStyleId: { type: integer, format: int64 }
+        factoryId: { type: integer, format: int64 }
+        productionLine: { type: string, example: LINE-A1 }
+        plannedQty: { type: number, exclusiveMinimum: 0 }
+        plannedStartDate: { type: string, format: date }
+        plannedEndDate: { type: string, format: date }
+
+    CreateInspectionRequest:
+      type: object
+      required: [productionOrderId, stage, inspectedQty, defectiveQty, result]
+      properties:
+        productionOrderId: { type: integer, format: int64 }
+        stage: { type: string, enum: [INCOMING, FABRIC, CUTTING, SEWING, FINAL] }
+        inspectedQty: { type: integer, minimum: 1 }
+        defectiveQty: { type: integer, minimum: 0 }
+        defectCategory: { type: string, example: STITCHING_DEFECT }
+        result: { type: string, enum: [PASSED, FAILED] }
+        notes: { type: string }
+
+    CreateNcrRequest:
+      type: object
+      required: [inspectionId, severity, rootCause, correctiveAction]
+      properties:
+        inspectionId: { type: integer, format: int64 }
+        severity: { type: string, enum: [MINOR, MAJOR, CRITICAL] }
+        rootCause: { type: string }
+        correctiveAction: { type: string }
+        preventiveAction: { type: string }
+
+    CreateInvoiceRequest:
+      type: object
+      required: [invoiceType, salesOrderId, dueDate, lines]
+      properties:
+        invoiceType: { type: string, enum: [CUSTOMER_AR, SUPPLIER_AP] }
+        salesOrderId: { type: integer, format: int64 }
+        purchaseOrderId: { type: integer, format: int64 }
+        dueDate: { type: string, format: date }
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [description, quantity, unitPrice]
+            properties:
+              description: { type: string }
+              quantity: { type: number, exclusiveMinimum: 0 }
+              unitPrice: { type: number, minimum: 0 }
+
+    CreateShipmentRequest:
+      type: object
+      required: [salesOrderId, warehouseId, incoterm, portOfLoading, portOfDischarge, lines]
+      properties:
+        salesOrderId: { type: integer, format: int64 }
+        warehouseId: { type: integer, format: int64 }
+        incoterm: { type: string, example: FOB }
+        portOfLoading: { type: string, example: Colombo }
+        portOfDischarge: { type: string, example: Felixstowe }
+        cartonCount: { type: integer, minimum: 1 }
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [salesOrderLineId, shippedQty]
+            properties:
+              salesOrderLineId: { type: integer, format: int64 }
+              shippedQty: { type: number, exclusiveMinimum: 0 }
