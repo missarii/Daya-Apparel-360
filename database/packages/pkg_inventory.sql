@@ -142,3 +142,4 @@ CREATE OR REPLACE PACKAGE BODY pkg_inventory AS
 END pkg_inventory;
 /
 -- database update on 2024-06-06
+-- database update on 2024-10-04
