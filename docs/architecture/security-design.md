@@ -57,3 +57,4 @@ Roles are enforced at the Spring Controller/Service layer using `@PreAuthorize("
    - Every table includes `CREATED_AT`, `CREATED_BY`, `UPDATED_AT`, `UPDATED_BY`.
    - Critical state changes (order confirm/cancel, PO approval, material override, NCR closure, invoice posting) write an immutable row to `AUDIT_LOGS` and `STATUS_HISTORY`, including `USER_ID`, `ACTION`, `ENTITY_NAME`, `ENTITY_ID`, `OLD_VALUE`, `NEW_VALUE`, and `CORRELATION_ID`.
 6. **File Upload Safety:** MinIO document uploads validate MIME type, extension allowlist (`pdf`, `png`, `jpg`, `xlsx`), and max file size (`10 MB`) before issuing presigned URLs.
+- docs update on 2024-10-16
