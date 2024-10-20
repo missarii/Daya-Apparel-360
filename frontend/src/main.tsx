@@ -8,6 +8,3 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <App />
   </React.StrictMode>,
 );
-# frontend update on 2024-08-18
-# frontend update on 2024-08-18
-# frontend update on 2024-10-03

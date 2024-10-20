@@ -978,4 +978,3 @@ export const DashboardView: React.FC<Props> = ({
     </div>
   );
 };
-# frontend update on 2024-09-24

@@ -280,4 +280,3 @@ export const QualityView: React.FC<QualityProps> = ({ userRole, productionOrders
     </div>
   );
 };
-# frontend update on 2024-08-21

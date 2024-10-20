@@ -295,6 +295,3 @@ export const SalesCrmView: React.FC<Props> = ({
     </div>
   );
 };
-# frontend update on 2024-08-09
-# frontend update on 2024-08-21
-# frontend update on 2024-10-08
